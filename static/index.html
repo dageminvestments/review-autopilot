@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Review Autopilot - Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">Review Autopilot</div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-tab="dashboard">Dashboard</button>
+      <button class="nav-tab" data-tab="customers">Customers</button>
+      <button class="nav-tab" data-tab="reviews">Reviews</button>
+      <button class="nav-tab" data-tab="settings">Settings</button>
+    </div>
+    <div class="nav-right">
+      <div class="plan-badge-nav" id="plan-display">trial</div>
+      <span class="nav-business" id="nav-business-name"></span>
+      <button class="btn btn-ghost btn-sm" onclick="logout()">Log out</button>
+    </div>
+  </nav>
+
+  <div id="upgrade-banner" class="upgrade-banner hidden">
+    <span id="upgrade-banner-text"></span>
+    <button class="btn btn-primary btn-sm" onclick="showUpgrade()">Upgrade Now</button>
+  </div>
+
+  <div id="tab-dashboard" class="tab-content active">
+    <div class="page-header">
+      <h1>Dashboard</h1>
+      <p>Your review performance at a glance</p>
+    </div>
+    <div class="card usage-card" id="usage-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <span style="font-weight:600;font-size:14px">SMS Usage This Month</span>
+        <span id="sms-usage-text" style="font-size:13px;color:var(--text-muted)"></span>
+      </div>
+      <div class="usage-bar">
+        <div class="usage-fill" id="usage-fill"></div>
+      </div>
+      <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
+        <span id="plan-label" style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted)"></span>
+        <button class="btn btn-primary btn-sm" onclick="showUpgrade()" id="upgrade-btn">Upgrade Plan</button>
+      </div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value" id="stat-total">-</div>
+        <div class="stat-label">Total Reviews</div>
+      </div>
+      <div class="stat-card highlight">
+        <div class="stat-value" id="stat-avg">-</div>
+        <div class="stat-label">Average Rating</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-responded">-</div>
+        <div class="stat-label">Responded</div>
+      </div>
+      <div class="stat-card warn">
+        <div class="stat-value" id="stat-pending">-</div>
+        <div class="stat-label">Awaiting Response</div>
+      </div>
+    </div>
+    <div class="quick-actions">
+      <h2>Quick Actions</h2>
+      <div class="action-buttons">
+        <button class="btn btn-primary" onclick="switchTab('customers')">+ Add Customer</button>
+        <button class="btn btn-secondary" onclick="switchTab('reviews')">+ Log Review</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-customers" class="tab-content">
+    <div class="page-header">
+      <h1>Customers</h1>
+      <p>Add customers and send them review requests via SMS</p>
+    </div>
+    <div class="card">
+      <h2>Add Customer</h2>
+      <form id="add-customer-form" class="form-inline">
+        <input type="text" id="customer-name" placeholder="Customer name" required />
+        <input type="tel" id="customer-phone" placeholder="+1 (555) 000-0000" required />
+        <input type="text" id="customer-note" placeholder="Note (optional)" />
+        <button type="submit" class="btn btn-primary">Add Customer</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Customer List</h2>
+      <div id="customers-list" class="table-container">
+        <p class="empty-state">No customers yet. Add your first one above.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-reviews" class="tab-content">
+    <div class="page-header">
+      <h1>Reviews</h1>
+      <p>Log reviews from Google and generate AI responses</p>
+    </div>
+    <div class="card">
+      <h2>Log a Review</h2>
+      <form id="add-review-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Reviewer Name</label>
+            <input type="text" id="review-name" placeholder="e.g. John D." />
+          </div>
+          <div class="form-group">
+            <label>Star Rating</label>
+            <div class="star-picker" id="star-picker">
+              <span class="star" data-value="1">&#9733;</span>
+              <span class="star" data-value="2">&#9733;</span>
+              <span class="star" data-value="3">&#9733;</span>
+              <span class="star" data-value="4">&#9733;</span>
+              <span class="star" data-value="5">&#9733;</span>
+            </div>
+            <input type="hidden" id="review-rating" value="0" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Review Text (paste from Google)</label>
+          <textarea id="review-text" rows="3" placeholder="Paste the review text here..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Log Review</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Review Inbox</h2>
+      <div id="reviews-list">
+        <p class="empty-state">No reviews logged yet.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-settings" class="tab-content">
+    <div class="page-header">
+      <h1>Settings</h1>
+      <p>Configure your business info and SMS template</p>
+    </div>
+    <div class="card">
+      <h2>Your Phone Number</h2>
+      <div id="phone-number-display" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <span id="tenant-phone" style="font-size:20px;font-weight:700;color:var(--primary)">Loading...</span>
+        <span class="badge badge-success" id="phone-status"></span>
+      </div>
+      <p style="margin-top:8px;font-size:13px;color:var(--text-muted)">
+        This is the number your customers receive SMS from. It was automatically assigned to your account.
+      </p>
+    </div>
+    <div class="card">
+      <h2>Business Info</h2>
+      <form id="settings-form">
+        <div class="form-group">
+          <label>Business Name</label>
+          <input type="text" id="setting-business-name" placeholder="e.g. Mario's Pizza" required />
+        </div>
+        <div class="form-group">
+          <label>Google Review Link</label>
+          <input type="url" id="setting-review-link" placeholder="https://g.page/r/YOUR_ID/review" required />
+        </div>
+        <div class="form-group">
+          <label>SMS Template</label>
+          <textarea id="setting-sms-template" rows="4"></textarea>
+          <small>Variables: {customer_name}, {business_name}, {review_link}</small>
+        </div>
+        <button type="submit" class="btn btn-primary">Save Settings</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2>API &amp; Integrations</h2>
+      <p style="font-size:14px;color:var(--text-muted);margin-bottom:16px">
+        Connect Zapier, Make, or your POS system to automatically add customers and send review requests.
+      </p>
+      <div class="form-group">
+        <label>Your API Key</label>
+        <div style="display:flex;gap:8px;align-items:center">
+          <input type="text" id="api-key-display" readonly style="font-family:monospace;font-size:13px;background:var(--surface-2);flex:1" />
+          <button class="btn btn-secondary btn-sm" onclick="copyApiKey()">Copy</button>
+          <button class="btn btn-danger btn-sm" onclick="regenerateApiKey()">Regenerate</button>
+        </div>
+        <small>Keep this secret. Anyone with this key can add customers to your account.</small>
+      </div>
+      <div class="form-group">
+        <label>Webhook URL</label>
+        <div style="display:flex;gap:8px;align-items:center">
+          <input type="text" id="webhook-url-display" readonly style="font-family:monospace;font-size:13px;background:var(--surface-2);flex:1" />
+          <button class="btn btn-secondary btn-sm" onclick="copyWebhookUrl()">Copy</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Auto-Send SMS</label>
+        <div style="display:flex;align-items:center;gap:10px">
+          <button class="btn btn-sm" id="auto-send-toggle" onclick="toggleAutoSend()">Loading...</button>
+          <span style="font-size:13px;color:var(--text-muted)">When enabled, SMS is sent automatically when a customer is added via API</span>
+        </div>
+      </div>
+      <div style="margin-top:20px;padding:18px;background:var(--surface-2);border-radius:var(--radius-sm)">
+        <h3 style="font-size:14px;font-weight:700;margin-bottom:10px">Zapier / Make Setup</h3>
+        <ol style="font-size:13px;color:var(--text-muted);line-height:1.8;padding-left:18px">
+          <li>Create a new Zap in Zapier (or Scenario in Make)</li>
+          <li>Set your trigger (e.g. "New appointment in Calendly" or "New sale in Square")</li>
+          <li>Add a Webhooks by Zapier action - choose POST</li>
+          <li>Set the URL to your Webhook URL above</li>
+          <li>Add header: X-API-Key = your API key above</li>
+          <li>Set body type to JSON with: {"name": "customer name", "phone": "+1234567890"}</li>
+          <li>Test it - the customer will appear in your dashboard and get an SMS automatically!</li>
+        </ol>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Subscription</h2>
+      <div id="subscription-info"></div>
+    </div>
+  </div>
+
+  <div id="upgrade-modal" class="modal-overlay hidden">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+        <h2 style="font-size:20px;font-weight:700">Upgrade Your Plan</h2>
+        <button onclick="closeUpgrade()" style="background:none;border:none;font-size:20px;cursor:pointer;color:var(--text-muted)">x</button>
+      </div>
+      <div id="modal-plans" class="modal-plans"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

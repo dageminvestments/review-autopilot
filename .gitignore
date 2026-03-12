@@ -1,0 +1,5 @@
+.env 
+setup_project.py 
+review_autopilot.db 
+__pycache__/ 
+*.pyc 
