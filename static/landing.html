@@ -3,368 +3,933 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Review Autopilot - More Google Reviews, On Autopilot</title>
-  <link rel="stylesheet" href="/static/style.css" />
+  <title>Review Autopilot — Google Reviews on Autopilot</title>
   <style>
-    .trust-bar { display:flex; align-items:center; justify-content:center; gap:40px; flex-wrap:wrap; padding:40px 24px 20px; opacity:.6; }
-    .trust-bar span { font-size:13px; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:.08em; }
-    .features-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:24px; max-width:1000px; margin:0 auto; }
-    .feature-card { background:var(--surface); border:1.5px solid var(--border); border-radius:var(--radius); padding:32px; transition: all .2s; }
-    .feature-card:hover { box-shadow:var(--shadow-md); transform:translateY(-3px); border-color:#c7d2fe; }
-    .feature-icon { width:48px; height:48px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:22px; margin-bottom:16px; }
-    .feature-icon.purple { background:linear-gradient(135deg, #eef2ff, #e0e7ff); }
-    .feature-icon.green { background:linear-gradient(135deg, #ecfdf5, #d1fae5); }
-    .feature-icon.amber { background:linear-gradient(135deg, #fffbeb, #fef3c7); }
-    .feature-icon.rose { background:linear-gradient(135deg, #fff1f2, #ffe4e6); }
-    .feature-icon.blue { background:linear-gradient(135deg, #eff6ff, #dbeafe); }
-    .feature-icon.teal { background:linear-gradient(135deg, #f0fdfa, #ccfbf1); }
-    .feature-card h3 { font-size:16px; font-weight:700; margin-bottom:8px; letter-spacing:-.01em; }
-    .feature-card p { font-size:14px; color:var(--text-muted); line-height:1.65; }
-    .integrations-section { text-align:center; }
-    .integrations-grid { display:flex; flex-wrap:wrap; justify-content:center; gap:16px; max-width:800px; margin:0 auto; }
-    .integration-chip { display:inline-flex; align-items:center; gap:8px; background:var(--surface); border:1.5px solid var(--border); border-radius:10px; padding:12px 20px; font-size:14px; font-weight:600; color:var(--text); transition:all .15s; }
-    .integration-chip:hover { border-color:var(--primary); box-shadow:var(--shadow); transform:translateY(-2px); }
-    .integration-chip .chip-icon { font-size:20px; }
-    .testimonials-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:20px; max-width:1000px; margin:0 auto; }
-    .testimonial-card { background:var(--surface); border:1.5px solid var(--border); border-radius:var(--radius); padding:28px; }
-    .testimonial-card .stars { margin-bottom:12px; font-size:18px; }
-    .testimonial-card blockquote { font-size:14.5px; color:var(--text); line-height:1.7; margin-bottom:16px; font-style:italic; }
-    .testimonial-card .author { font-size:13px; font-weight:700; color:var(--text); }
-    .testimonial-card .author span { font-weight:400; color:var(--text-muted); }
-    .metric-bar { display:flex; justify-content:center; gap:48px; flex-wrap:wrap; padding:56px 24px; background:linear-gradient(135deg, var(--primary), #818cf8); }
-    .metric-item { text-align:center; color:#fff; }
-    .metric-item .metric-value { font-size:42px; font-weight:900; letter-spacing:-.04em; line-height:1; }
-    .metric-item .metric-label { font-size:13px; font-weight:500; opacity:.85; margin-top:6px; }
-    .cta-section { text-align:center; padding:80px 24px; background:linear-gradient(160deg, #f8faff, #eef2ff); }
-    .cta-section h2 { font-size:32px; font-weight:900; letter-spacing:-.03em; margin-bottom:12px; }
-    .cta-section p { color:var(--text-muted); font-size:16px; margin-bottom:28px; }
-    .how-it-works-visual { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0; max-width:900px; margin:0 auto; position:relative; }
-    .how-step { text-align:center; padding:32px 24px; position:relative; }
-    .how-step::after { content:''; position:absolute; top:46px; right:-12px; width:24px; height:2px; background:var(--border); }
-    .how-step:last-child::after { display:none; }
-    .faq-list { max-width:680px; margin:0 auto; }
-    .faq-item { border-bottom:1px solid var(--border); padding:20px 0; }
-    .faq-item summary { font-size:15px; font-weight:600; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; }
-    .faq-item summary::after { content:'+'; font-size:20px; color:var(--text-muted); font-weight:300; }
-    .faq-item[open] summary::after { content:'-'; }
-    .faq-item p { font-size:14px; color:var(--text-muted); line-height:1.7; margin-top:10px; }
-    @media (max-width:768px) {
-      .trust-bar { gap:20px; }
-      .metric-bar { gap:28px; padding:40px 20px; }
-      .metric-item .metric-value { font-size:32px; }
-      .how-step::after { display:none; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #000000;
+      --white: #ffffff;
+      --gray-50:  #f5f5f7;
+      --gray-100: #e8e8ed;
+      --gray-400: #86868b;
+      --gray-600: #6e6e73;
+      --gray-800: #1d1d1f;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--white);
+      color: var(--gray-800);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      transition: background 0.3s, backdrop-filter 0.3s, border-color 0.3s;
+      border-bottom: 1px solid transparent;
+    }
+    .nav.scrolled {
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom-color: var(--gray-100);
+    }
+    .nav-inner {
+      max-width: 980px; margin: 0 auto; padding: 0 24px;
+      height: 52px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-size: 17px; font-weight: 700; color: var(--white);
+      text-decoration: none; letter-spacing: -0.3px; transition: color 0.3s;
+    }
+    .nav.scrolled .nav-logo { color: var(--gray-800); }
+
+    .nav-links { display: flex; list-style: none; gap: 32px; }
+    .nav-links a {
+      font-size: 14px; color: rgba(255,255,255,0.8);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav.scrolled .nav-links a { color: var(--gray-600); }
+    .nav.scrolled .nav-links a:hover { color: var(--gray-800); }
+
+    .nav-cta {
+      font-size: 14px; font-weight: 500; padding: 8px 18px;
+      border-radius: 100px; text-decoration: none;
+      background: var(--white); color: var(--black);
+      transition: opacity 0.2s;
+    }
+    .nav.scrolled .nav-cta { background: var(--black); color: var(--white); }
+    .nav-cta:hover { opacity: 0.8; }
+
+    .nav-menu-btn {
+      display: none; background: none; border: none; cursor: pointer;
+      flex-direction: column; gap: 5px; padding: 4px;
+    }
+    .nav-menu-btn span {
+      display: block; width: 22px; height: 1.5px;
+      background: var(--white); transition: background 0.3s;
+    }
+    .nav.scrolled .nav-menu-btn span { background: var(--gray-800); }
+
+    /* ─── MOBILE NAV ─── */
+    .mobile-nav {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.97); z-index: 99;
+      flex-direction: column; align-items: center; justify-content: center; gap: 36px;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-size: 28px; font-weight: 700; color: var(--white);
+      text-decoration: none; letter-spacing: -0.02em;
+    }
+    .mobile-nav-close {
+      position: absolute; top: 20px; right: 24px;
+      background: none; border: none; font-size: 32px; color: var(--white); cursor: pointer;
+    }
+
+    /* ─── BUTTONS ─── */
+    .btn {
+      display: inline-block; padding: 14px 28px; border-radius: 100px;
+      font-size: 17px; font-weight: 500; text-decoration: none;
+      cursor: pointer; border: none; transition: background 0.2s, color 0.2s, border-color 0.2s;
+      font-family: var(--font); line-height: 1;
+    }
+    .btn-black { background: var(--black); color: var(--white); }
+    .btn-black:hover { background: #333; }
+    .btn-white { background: var(--white); color: var(--black); }
+    .btn-white:hover { background: rgba(255,255,255,0.88); }
+    .btn-outline { background: transparent; color: var(--black); border: 1.5px solid var(--black); }
+    .btn-outline:hover { background: var(--black); color: var(--white); }
+    .btn-outline-white { background: transparent; color: var(--white); border: 1.5px solid rgba(255,255,255,0.5); }
+    .btn-outline-white:hover { background: var(--white); color: var(--black); }
+
+    /* ─── CONTAINER ─── */
+    .container { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+    /* ─── HERO ─── */
+    .hero {
+      background: var(--black); min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      align-items: center; text-align: center; padding: 140px 24px 100px;
+    }
+    .hero h1 {
+      font-size: clamp(52px, 8vw, 96px); font-weight: 700;
+      color: var(--white); letter-spacing: -0.04em; line-height: 1.02;
+      max-width: 720px; margin-bottom: 24px;
+    }
+    .hero p {
+      font-size: clamp(18px, 2.2vw, 21px); font-weight: 400;
+      color: var(--gray-400); max-width: 500px; line-height: 1.65; margin-bottom: 44px;
+    }
+    .hero-integrations {
+      display: flex; gap: 24px; flex-wrap: wrap; justify-content: center;
+      margin-top: 64px;
+    }
+    .hero-integrations span {
+      font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.3);
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+
+    /* ─── STATS ─── */
+    .stats { background: var(--white); padding: 100px 24px; }
+    .stats-eyebrow {
+      text-align: center; font-size: 13px; font-weight: 500;
+      color: var(--gray-400); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 56px;
+    }
+    .stats-row {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      max-width: 980px; margin: 0 auto;
+    }
+    .stat {
+      text-align: center; padding: 0 24px;
+      border-right: 1px solid var(--gray-100);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-number {
+      display: block; font-size: clamp(40px, 5vw, 58px); font-weight: 700;
+      color: var(--gray-800); letter-spacing: -0.04em; line-height: 1; margin-bottom: 10px;
+    }
+    .stat-label { display: block; font-size: 14px; color: var(--gray-400); line-height: 1.4; }
+
+    /* ─── SECTION BASE ─── */
+    .section { padding: 120px 24px; }
+    .section-label {
+      font-size: 12px; font-weight: 500; color: var(--gray-400);
+      text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 18px; display: block;
+    }
+    .section-headline {
+      font-size: clamp(34px, 4.5vw, 52px); font-weight: 700;
+      color: var(--gray-800); letter-spacing: -0.03em; line-height: 1.08;
+      max-width: 560px; margin-bottom: 24px;
+    }
+    .section-body {
+      font-size: 17px; color: var(--gray-600); line-height: 1.7; max-width: 440px;
+    }
+    .section-body p + p { margin-top: 16px; }
+
+    /* ─── HOW IT WORKS ─── */
+    .how { background: var(--gray-50); }
+    .how-inner { max-width: 980px; margin: 0 auto; }
+    .how-header { text-align: center; margin-bottom: 80px; }
+    .how-header .section-headline { max-width: 100%; margin: 0 auto 20px; }
+    .how-header .section-body { max-width: 480px; margin: 0 auto; text-align: center; }
+    .how-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 64px; }
+    .step-number {
+      font-size: 12px; font-weight: 500; color: var(--gray-400);
+      letter-spacing: 0.06em; margin-bottom: 22px; display: block;
+    }
+    .step-title {
+      font-size: 22px; font-weight: 700; color: var(--gray-800);
+      letter-spacing: -0.02em; margin-bottom: 12px;
+    }
+    .step-body { font-size: 15px; color: var(--gray-600); line-height: 1.7; }
+
+    /* ─── FEATURE BLOCKS ─── */
+    .feature { background: var(--white); overflow: hidden; }
+    .feature-alt { background: var(--gray-50); }
+    .feature-inner {
+      max-width: 980px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+    }
+    .feature-inner.reverse { direction: rtl; }
+    .feature-inner.reverse > * { direction: ltr; }
+
+    .feature-visual {
+      background: var(--gray-50); border-radius: 20px; padding: 48px;
+      min-height: 360px; display: flex; align-items: center; justify-content: center;
+    }
+    .feature-alt .feature-visual { background: var(--white); }
+
+    /* SMS mockup */
+    .sms-mockup {
+      background: var(--white); border-radius: 22px; padding: 24px;
+      width: 100%; max-width: 272px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.07), 0 0 0 1px rgba(0,0,0,0.04);
+    }
+    .sms-time { text-align: center; font-size: 11px; color: var(--gray-400); margin-bottom: 16px; }
+    .sms-bubble {
+      background: var(--gray-50); border-radius: 18px 18px 18px 4px;
+      padding: 13px 15px; font-size: 14px; color: var(--gray-800); line-height: 1.55;
+    }
+    .sms-link { color: #007aff; text-decoration: none; }
+
+    /* Review response mockup */
+    .review-mockup {
+      background: var(--white); border-radius: 16px; padding: 22px;
+      width: 100%; max-width: 310px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.07), 0 0 0 1px rgba(0,0,0,0.04);
+    }
+    .review-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .review-avatar {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--gray-100); display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700; color: var(--gray-600); flex-shrink: 0;
+    }
+    .review-name { font-size: 14px; font-weight: 600; color: var(--gray-800); }
+    .review-stars { font-size: 12px; color: #f5a623; margin-bottom: 8px; }
+    .review-text {
+      font-size: 13px; color: var(--gray-600); line-height: 1.55;
+      margin-bottom: 14px; font-style: italic;
+    }
+    .response-label {
+      font-size: 10px; font-weight: 600; color: var(--gray-400);
+      text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 7px;
+    }
+    .response-text {
+      font-size: 13px; color: var(--gray-800); line-height: 1.55;
+      padding: 10px 12px; background: var(--gray-50); border-radius: 8px;
+    }
+
+    /* Integration grid */
+    .integration-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 290px; }
+    .integration-chip {
+      background: var(--white); border: 1px solid var(--gray-100);
+      border-radius: 10px; padding: 12px 8px; text-align: center;
+      font-size: 12px; font-weight: 500; color: var(--gray-800);
+    }
+    .feature-alt .integration-chip { background: var(--gray-50); }
+
+    /* ─── TESTIMONIALS ─── */
+    .testimonials { background: var(--black); padding: 120px 24px; }
+    .testimonials-inner { max-width: 980px; margin: 0 auto; }
+    .testimonials-header { text-align: center; margin-bottom: 80px; }
+    .testimonials-headline {
+      font-size: clamp(34px, 4.5vw, 52px); font-weight: 700;
+      color: var(--white); letter-spacing: -0.03em; line-height: 1.08;
+    }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+    .testimonial { border-top: 1px solid rgba(255,255,255,0.12); padding-top: 32px; }
+    .testimonial-quote {
+      font-size: 17px; color: var(--white); line-height: 1.65;
+      font-weight: 400; margin-bottom: 24px;
+    }
+    .testimonial-author { font-size: 14px; color: var(--gray-400); }
+    .testimonial-author strong {
+      display: block; color: rgba(255,255,255,0.6);
+      font-weight: 500; margin-bottom: 2px;
+    }
+
+    /* ─── PRICING ─── */
+    .pricing { background: var(--white); padding: 120px 24px; }
+    .pricing-inner { max-width: 980px; margin: 0 auto; }
+    .pricing-header { text-align: center; margin-bottom: 80px; }
+    .pricing-headline {
+      font-size: clamp(34px, 4.5vw, 52px); font-weight: 700;
+      color: var(--gray-800); letter-spacing: -0.03em; margin-bottom: 14px;
+    }
+    .pricing-sub { font-size: 17px; color: var(--gray-400); }
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--gray-100);
+    }
+    .pricing-plan { padding: 48px 40px; border-right: 1px solid var(--gray-100); }
+    .pricing-plan:last-child { border-right: none; }
+    .pricing-plan.featured { background: var(--gray-800); }
+    .plan-eyebrow {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--gray-400); margin-bottom: 18px; display: block;
+    }
+    .pricing-plan.featured .plan-eyebrow { color: rgba(255,255,255,0.4); }
+    .plan-name {
+      font-size: 26px; font-weight: 700; color: var(--gray-800);
+      letter-spacing: -0.02em; margin-bottom: 6px;
+    }
+    .pricing-plan.featured .plan-name { color: var(--white); }
+    .plan-price {
+      font-size: 52px; font-weight: 700; color: var(--gray-800);
+      letter-spacing: -0.04em; line-height: 1; margin-bottom: 6px;
+    }
+    .pricing-plan.featured .plan-price { color: var(--white); }
+    .plan-price span { font-size: 18px; font-weight: 400; color: var(--gray-400); }
+    .plan-desc { font-size: 14px; color: var(--gray-400); margin-bottom: 32px; line-height: 1.55; }
+    .pricing-plan.featured .plan-desc { color: rgba(255,255,255,0.4); }
+    .plan-features { list-style: none; margin-bottom: 40px; }
+    .plan-features li {
+      font-size: 15px; color: var(--gray-600);
+      padding: 11px 0; border-bottom: 1px solid var(--gray-100);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .plan-features li:last-child { border-bottom: none; }
+    .pricing-plan.featured .plan-features li {
+      color: rgba(255,255,255,0.65); border-bottom-color: rgba(255,255,255,0.08);
+    }
+    .plan-features li::before { content: '—'; color: var(--gray-100); flex-shrink: 0; }
+    .pricing-plan.featured .plan-features li::before { color: rgba(255,255,255,0.2); }
+    .plan-btn {
+      display: block; text-align: center; padding: 13px 24px;
+      font-size: 15px; border-radius: 100px; font-weight: 500; text-decoration: none;
+      cursor: pointer; font-family: var(--font); transition: background 0.2s, color 0.2s;
+      border: 1.5px solid var(--black); background: transparent; color: var(--black);
+    }
+    .plan-btn:hover { background: var(--black); color: var(--white); }
+    .plan-btn.featured-btn {
+      background: var(--white); color: var(--black); border-color: var(--white);
+    }
+    .plan-btn.featured-btn:hover { background: rgba(255,255,255,0.88); }
+
+    /* ─── FAQ ─── */
+    .faq { background: var(--gray-50); padding: 120px 24px; }
+    .faq-inner { max-width: 680px; margin: 0 auto; }
+    .faq-header { text-align: center; margin-bottom: 64px; }
+    .faq-headline {
+      font-size: clamp(32px, 4vw, 48px); font-weight: 700;
+      color: var(--gray-800); letter-spacing: -0.03em;
+    }
+    .faq-item { border-bottom: 1px solid var(--gray-100); }
+    .faq-question {
+      width: 100%; background: none; border: none; text-align: left;
+      padding: 24px 0; font-size: 17px; font-weight: 500; color: var(--gray-800);
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+      gap: 20px; font-family: var(--font);
+    }
+    .faq-question:hover { color: var(--black); }
+    .faq-icon {
+      font-size: 22px; font-weight: 300; color: var(--gray-400);
+      flex-shrink: 0; transition: transform 0.3s; line-height: 1;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-answer {
+      font-size: 15px; color: var(--gray-600); line-height: 1.7;
+      max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding-bottom 0.3s ease;
+    }
+    .faq-item.open .faq-answer { max-height: 300px; padding-bottom: 24px; }
+
+    /* ─── SIGNUP ─── */
+    .signup { background: var(--black); padding: 120px 24px; }
+    .signup-inner { max-width: 460px; margin: 0 auto; }
+    .signup-header { text-align: center; margin-bottom: 52px; }
+    .signup-headline {
+      font-size: clamp(34px, 5vw, 52px); font-weight: 700; color: var(--white);
+      letter-spacing: -0.03em; margin-bottom: 12px; line-height: 1.08;
+    }
+    .signup-sub { font-size: 17px; color: var(--gray-400); }
+    .signup-form { display: flex; flex-direction: column; gap: 12px; }
+    .form-group { display: flex; flex-direction: column; gap: 7px; }
+    .form-label { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.5); }
+    .form-optional { color: rgba(255,255,255,0.25); }
+    .form-input {
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px; padding: 14px 16px; font-size: 16px; color: var(--white);
+      font-family: var(--font); transition: border-color 0.2s, background 0.2s;
+      -webkit-appearance: none;
+    }
+    .form-input::placeholder { color: rgba(255,255,255,0.2); }
+    .form-input:focus { outline: none; border-color: rgba(255,255,255,0.35); background: rgba(255,255,255,0.1); }
+    .form-submit {
+      margin-top: 6px; width: 100%; padding: 16px;
+      font-size: 17px; font-weight: 500;
+    }
+    .signup-note {
+      text-align: center; font-size: 13px;
+      color: rgba(255,255,255,0.25); margin-top: 14px; line-height: 1.5;
+    }
+    .signup-note a { color: rgba(255,255,255,0.45); text-decoration: none; }
+    .signup-note a:hover { color: rgba(255,255,255,0.7); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--black);
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding: 52px 24px;
+    }
+    .footer-inner {
+      max-width: 980px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 20px;
+    }
+    .footer-brand {
+      font-size: 15px; font-weight: 700; color: var(--white); text-decoration: none;
+    }
+    .footer-links { display: flex; gap: 28px; list-style: none; flex-wrap: wrap; }
+    .footer-links a {
+      font-size: 13px; color: rgba(255,255,255,0.35);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .footer-links a:hover { color: rgba(255,255,255,0.65); }
+    .footer-copy {
+      font-size: 13px; color: rgba(255,255,255,0.2);
+      width: 100%; text-align: center; margin-top: 16px;
+    }
+
+    /* ─── TOAST ─── */
+    .toast-container {
+      position: fixed; top: 72px; right: 24px; z-index: 999;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .toast {
+      background: var(--gray-800); color: var(--white);
+      padding: 13px 18px; border-radius: 10px; font-size: 14px;
+      animation: toastIn 0.3s ease; font-family: var(--font);
+    }
+    .toast.error { background: #1c0a0a; border: 1px solid rgba(255,60,60,0.25); }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── SCROLL ANIMATIONS ─── */
+    .fade-up {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+      .nav-menu-btn { display: flex; }
+
+      .stats-row { grid-template-columns: repeat(2, 1fr); gap: 48px; }
+      .stat { border-right: none; }
+
+      .how-steps { grid-template-columns: 1fr; gap: 48px; }
+
+      .feature-inner { grid-template-columns: 1fr; gap: 40px; }
+      .feature-inner.reverse { direction: ltr; }
+
+      .testimonials-grid { grid-template-columns: 1fr; gap: 40px; }
+
+      .pricing-grid { grid-template-columns: 1fr; border: none; gap: 1px; }
+      .pricing-plan { border-right: none; border: 1px solid var(--gray-100); }
+      .pricing-plan.featured { border-color: var(--gray-800); }
+
+      .footer-inner { flex-direction: column; text-align: center; }
+      .footer-links { justify-content: center; }
+
+      .section { padding: 80px 24px; }
+      .testimonials { padding: 80px 24px; }
+      .pricing { padding: 80px 24px; }
+      .faq { padding: 80px 24px; }
+      .signup { padding: 80px 24px; }
+      .stats { padding: 72px 24px; }
     }
   </style>
 </head>
-<body class="landing-body">
+<body>
 
-  <nav class="landing-nav">
-    <div class="nav-brand">Review Autopilot</div>
-    <div style="display:flex;gap:6px;align-items:center">
-      <a href="#features" class="btn btn-ghost" style="font-size:13px">Features</a>
-      <a href="#integrations" class="btn btn-ghost" style="font-size:13px">Integrations</a>
-      <a href="#pricing" class="btn btn-ghost" style="font-size:13px">Pricing</a>
-      <a href="/login" class="btn btn-ghost">Log in</a>
-      <a href="#signup" class="btn btn-primary">Start Free Trial</a>
-    </div>
-  </nav>
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" onclick="closeMobileNav()" aria-label="Close">×</button>
+  <a href="#how-it-works" onclick="closeMobileNav()">How it works</a>
+  <a href="#features" onclick="closeMobileNav()">Features</a>
+  <a href="#pricing" onclick="closeMobileNav()">Pricing</a>
+  <a href="/login" onclick="closeMobileNav()">Log in</a>
+  <a href="#signup" onclick="closeMobileNav()">Get started</a>
+</div>
 
-  <section class="hero">
-    <div class="hero-badge">Trusted by 500+ local businesses</div>
-    <h1 class="hero-title">Turn Every Customer Into<br/>a <span class="hero-accent">5-Star Review</span></h1>
-    <p class="hero-sub">
-      Review Autopilot connects to your POS system and automatically texts customers after every visit.
-      No manual work. More reviews. Higher ratings. More revenue.
-    </p>
-    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-      <a href="#signup" class="btn btn-primary btn-lg">Start Free Trial &rarr;</a>
-      <a href="#features" class="btn btn-ghost btn-lg">See How It Works</a>
-    </div>
-    <p style="margin-top:16px;font-size:13px;color:var(--text-muted)">10 free SMS included &middot; No credit card required &middot; Set up in under 2 minutes</p>
-  </section>
+<!-- Toast -->
+<div class="toast-container" id="toastContainer"></div>
 
-  <div class="trust-bar">
+<!-- Nav -->
+<nav class="nav" id="mainNav">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">Review Autopilot</a>
+    <ul class="nav-links">
+      <li><a href="#how-it-works">How it works</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="/login">Log in</a></li>
+    </ul>
+    <a href="#signup" class="nav-cta">Get started</a>
+    <button class="nav-menu-btn" onclick="openMobileNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+  <h1>More reviews.<br>Less effort.</h1>
+  <p>Connect your point-of-sale once. Every customer gets a thoughtful text asking for a review. That's the whole product.</p>
+  <a href="#signup" class="btn btn-white">Start free — no card needed</a>
+  <div class="hero-integrations">
     <span>Works with</span>
-    <span style="font-size:16px;opacity:1">Square</span>
-    <span style="font-size:16px;opacity:1">Shopify</span>
-    <span style="font-size:16px;opacity:1">Calendly</span>
-    <span style="font-size:16px;opacity:1">Toast POS</span>
-    <span style="font-size:16px;opacity:1">Zapier</span>
-    <span style="font-size:16px;opacity:1">Make</span>
+    <span>Square</span>
+    <span>·</span>
+    <span>Shopify</span>
+    <span>·</span>
+    <span>Calendly</span>
+    <span>·</span>
+    <span>Toast</span>
+    <span>·</span>
+    <span>Zapier</span>
+    <span>·</span>
+    <span>Make</span>
   </div>
+</section>
 
-  <div class="metric-bar">
-    <div class="metric-item"><div class="metric-value">3.7x</div><div class="metric-label">More reviews on average</div></div>
-    <div class="metric-item"><div class="metric-value">4.8</div><div class="metric-label">Average star rating</div></div>
-    <div class="metric-item"><div class="metric-value">28%</div><div class="metric-label">SMS response rate</div></div>
-    <div class="metric-item"><div class="metric-value">&lt;2 min</div><div class="metric-label">Setup time</div></div>
+<!-- Stats -->
+<section class="stats">
+  <div class="container">
+    <p class="stats-eyebrow">By the numbers</p>
+    <div class="stats-row">
+      <div class="stat fade-up">
+        <span class="stat-number">3.7×</span>
+        <span class="stat-label">more reviews<br>on average</span>
+      </div>
+      <div class="stat fade-up delay-1">
+        <span class="stat-number">4.8</span>
+        <span class="stat-label">average star rating<br>maintained</span>
+      </div>
+      <div class="stat fade-up delay-2">
+        <span class="stat-number">28%</span>
+        <span class="stat-label">SMS response<br>rate</span>
+      </div>
+      <div class="stat fade-up delay-3">
+        <span class="stat-number">&lt;2 min</span>
+        <span class="stat-label">to set up<br>and go live</span>
+      </div>
+    </div>
   </div>
+</section>
 
-  <section class="section" id="how">
-    <h2 class="section-title">How It Works</h2>
-    <p class="section-sub">Three steps. Zero effort after setup.</p>
-    <div class="how-it-works-visual">
-      <div class="how-step">
-        <div class="step-num">1</div>
-        <h3 style="font-size:16px;font-weight:700;margin:12px 0 8px">Connect Your System</h3>
-        <p style="font-size:14px;color:var(--text-muted);line-height:1.6">Link your POS, booking system, or CRM via Zapier, Make, or our API. Takes 5 minutes.</p>
+<!-- How It Works -->
+<section class="section how" id="how-it-works">
+  <div class="how-inner">
+    <div class="how-header fade-up">
+      <span class="section-label">How it works</span>
+      <h2 class="section-headline">Simple by design.</h2>
+      <p class="section-body">No complicated setup. No developer needed. Connect your system, and Review Autopilot does the rest — every single time.</p>
+    </div>
+    <div class="how-steps">
+      <div class="how-step fade-up">
+        <span class="step-number">01</span>
+        <h3 class="step-title">Connect your system</h3>
+        <p class="step-body">Link your POS, booking system, or CRM through Zapier, Make, or our REST API. Takes five minutes. No code required.</p>
       </div>
-      <div class="how-step">
-        <div class="step-num">2</div>
-        <h3 style="font-size:16px;font-weight:700;margin:12px 0 8px">Customers Get Texted</h3>
-        <p style="font-size:14px;color:var(--text-muted);line-height:1.6">After each sale or appointment, we automatically send a personalized SMS with your Google review link.</p>
+      <div class="how-step fade-up delay-1">
+        <span class="step-number">02</span>
+        <h3 class="step-title">Customers get texted</h3>
+        <p class="step-body">After each transaction or appointment, your customer gets a personalized SMS with a direct link to leave a Google review.</p>
       </div>
-      <div class="how-step">
-        <div class="step-num">3</div>
-        <h3 style="font-size:16px;font-weight:700;margin:12px 0 8px">Reviews Pour In</h3>
-        <p style="font-size:14px;color:var(--text-muted);line-height:1.6">Customers tap the link and leave a review. Our AI drafts responses for you. Your rating climbs.</p>
+      <div class="how-step fade-up delay-2">
+        <span class="step-number">03</span>
+        <h3 class="step-title">Watch your rating climb</h3>
+        <p class="step-body">Reviews come in automatically. The AI drafts responses for each one. You just approve, copy, and paste.</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="section section-alt" id="features">
-    <h2 class="section-title">Everything You Need</h2>
-    <p class="section-sub">Built for busy business owners who want results, not more work.</p>
-    <div class="features-grid">
-      <div class="feature-card">
-        <div class="feature-icon purple">&#128241;</div>
-        <h3>Automated SMS Outreach</h3>
-        <p>Customers receive a personalized text after every visit. Customizable templates with your business name and review link.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon green">&#129302;</div>
-        <h3>AI-Powered Responses</h3>
-        <p>Our AI reads each review and drafts a thoughtful, on-brand response. Copy-paste it to Google in seconds.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon amber">&#128268;</div>
-        <h3>POS &amp; CRM Integration</h3>
-        <p>Connect Square, Shopify, Toast, Calendly, or any system through Zapier, Make, or our REST API. Fully automated.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon rose">&#128222;</div>
-        <h3>Dedicated Phone Number</h3>
-        <p>Get a local phone number assigned to your business. Customers see a real local number, not a random code.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon blue">&#128202;</div>
-        <h3>Analytics Dashboard</h3>
-        <p>Track total reviews, average rating, response rate, and SMS usage. See your reputation grow in real time.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon teal">&#128272;</div>
-        <h3>API Access</h3>
-        <p>Every account gets a unique API key. Push customers from any system - your website, app, or custom integration.</p>
+<!-- Feature 1: Outreach -->
+<section class="section feature" id="features">
+  <div class="feature-inner">
+    <div class="fade-up">
+      <span class="section-label">Outreach</span>
+      <h2 class="section-headline">The right message at the right moment.</h2>
+      <div class="section-body">
+        <p>Customers are most likely to leave a review right after their visit. Review Autopilot catches that window automatically — no manual follow-up from you.</p>
+        <p>Each text is personalized with the customer's name and your business info. It reads like it came from you, not a robot.</p>
       </div>
     </div>
-  </section>
-
-  <section class="section integrations-section" id="integrations">
-    <h2 class="section-title">Connects to Your Existing Tools</h2>
-    <p class="section-sub">No coding required. Set up in minutes with Zapier or Make.</p>
-    <div class="integrations-grid">
-      <div class="integration-chip"><span class="chip-icon">&#9632;</span> Square POS</div>
-      <div class="integration-chip"><span class="chip-icon">&#128722;</span> Shopify</div>
-      <div class="integration-chip"><span class="chip-icon">&#128197;</span> Calendly</div>
-      <div class="integration-chip"><span class="chip-icon">&#127860;</span> Toast POS</div>
-      <div class="integration-chip"><span class="chip-icon">&#9889;</span> Zapier</div>
-      <div class="integration-chip"><span class="chip-icon">&#128260;</span> Make (Integromat)</div>
-      <div class="integration-chip"><span class="chip-icon">&#128187;</span> REST API</div>
-      <div class="integration-chip"><span class="chip-icon">&#128196;</span> Google Sheets</div>
-      <div class="integration-chip"><span class="chip-icon">&#128231;</span> Webhooks</div>
+    <div class="feature-visual fade-up delay-1">
+      <div class="sms-mockup">
+        <div class="sms-time">Today 2:43 PM</div>
+        <div class="sms-bubble">
+          Hi Maria! Thanks for stopping by Bella Salon today. If you have a minute, we'd love a quick Google review — it really helps.<br><br>
+          <a class="sms-link" href="#">g.page/r/bellasalon</a>
+        </div>
+      </div>
     </div>
-    <p style="margin-top:24px;font-size:14px;color:var(--text-muted)">Don't see your tool? Our API works with anything that supports webhooks.</p>
-  </section>
+  </div>
+</section>
 
-  <section class="section section-alt">
-    <h2 class="section-title">Loved by Business Owners</h2>
-    <p class="section-sub">See what our customers have to say.</p>
+<!-- Feature 2: AI Responses -->
+<section class="section feature feature-alt">
+  <div class="feature-inner reverse">
+    <div class="fade-up">
+      <span class="section-label">AI responses</span>
+      <h2 class="section-headline">Every review answered. Zero effort.</h2>
+      <div class="section-body">
+        <p>Responding to reviews signals to Google that you're an active, engaged business — and that helps your ranking.</p>
+        <p>Review Autopilot reads each review and writes a genuine, on-brand response. You spend ten seconds approving it instead of ten minutes writing it.</p>
+      </div>
+    </div>
+    <div class="feature-visual fade-up delay-1">
+      <div class="review-mockup">
+        <div class="review-header">
+          <div class="review-avatar">J</div>
+          <span class="review-name">James T.</span>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Brought my car in last week — fastest oil change I've ever had. Friendly staff, fair prices. Will definitely be back."</div>
+        <div class="response-label">AI-drafted response</div>
+        <div class="response-text">Thanks so much, James! We're glad we could get you in and out quickly. We look forward to seeing you next time at Downtown Auto.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Feature 3: Integrations -->
+<section class="section feature">
+  <div class="feature-inner">
+    <div class="fade-up">
+      <span class="section-label">Integrations</span>
+      <h2 class="section-headline">Works with your existing setup.</h2>
+      <div class="section-body">
+        <p>Review Autopilot connects to the tools you already use — no new software to learn. If your system supports Zapier or Make, you're ready to go.</p>
+        <p>We also offer a direct REST API and webhook support for teams that need custom infrastructure.</p>
+      </div>
+    </div>
+    <div class="feature-visual fade-up delay-1">
+      <div class="integration-grid">
+        <div class="integration-chip">Square</div>
+        <div class="integration-chip">Shopify</div>
+        <div class="integration-chip">Calendly</div>
+        <div class="integration-chip">Toast</div>
+        <div class="integration-chip">Zapier</div>
+        <div class="integration-chip">Make</div>
+        <div class="integration-chip">REST API</div>
+        <div class="integration-chip">Webhooks</div>
+        <div class="integration-chip">Sheets</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials" id="testimonials">
+  <div class="testimonials-inner">
+    <div class="testimonials-header fade-up">
+      <h2 class="testimonials-headline">Real results from real businesses.</h2>
+    </div>
     <div class="testimonials-grid">
-      <div class="testimonial-card">
-        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <blockquote>"We went from 12 Google reviews to 89 in three months. The automation is incredible - I don't have to think about it at all."</blockquote>
-        <div class="author">Maria G. <span>- Owner, Bella Salon</span></div>
+      <div class="testimonial fade-up">
+        <p class="testimonial-quote">"We went from 12 Google reviews to 89 in three months. The setup was maybe five minutes. Honestly shocked at how well it works."</p>
+        <div class="testimonial-author">
+          <strong>Maria G.</strong>
+          Bella Salon
+        </div>
       </div>
-      <div class="testimonial-card">
-        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <blockquote>"Connected it to our Square POS in 10 minutes. Now every customer gets a text automatically. Our rating jumped from 4.1 to 4.7."</blockquote>
-        <div class="author">James T. <span>- Manager, Downtown Auto</span></div>
+      <div class="testimonial fade-up delay-1">
+        <p class="testimonial-quote">"Our rating jumped from 4.1 to 4.7. Customers who would've never written anything are now leaving detailed reviews. It's made a real difference."</p>
+        <div class="testimonial-author">
+          <strong>James T.</strong>
+          Downtown Auto
+        </div>
       </div>
-      <div class="testimonial-card">
-        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <blockquote>"The AI responses save me at least an hour a week. They sound natural and my customers love the personal touch."</blockquote>
-        <div class="author">Sarah K. <span>- Owner, Fresh Bites Cafe</span></div>
+      <div class="testimonial fade-up delay-2">
+        <p class="testimonial-quote">"The AI responses save me at least an hour a week. They actually sound like me — not generic copy-paste. I was skeptical but I'm impressed."</p>
+        <div class="testimonial-author">
+          <strong>Sarah K.</strong>
+          Fresh Bites Cafe
+        </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="section" id="pricing">
-    <h2 class="section-title">Simple, Transparent Pricing</h2>
-    <p class="section-sub">Start free. Upgrade when you're ready. Cancel anytime.</p>
-    <div class="pricing-grid">
-      <div class="pricing-card">
-        <div class="plan-name">Free Trial</div>
+<!-- Pricing -->
+<section class="pricing" id="pricing">
+  <div class="pricing-inner">
+    <div class="pricing-header fade-up">
+      <h2 class="pricing-headline">Straightforward pricing.</h2>
+      <p class="pricing-sub">Start free. Upgrade when you're ready.</p>
+    </div>
+    <div class="pricing-grid fade-up delay-1">
+      <div class="pricing-plan">
+        <span class="plan-eyebrow">Free</span>
+        <h3 class="plan-name">Trial</h3>
         <div class="plan-price">$0<span>/mo</span></div>
+        <p class="plan-desc">See results before spending a dollar.</p>
         <ul class="plan-features">
           <li>10 SMS included</li>
-          <li>&#10003; Dedicated phone number</li>
-          <li>&#10003; AI review responses</li>
-          <li>&#10003; API &amp; Zapier access</li>
-          <li>&#10003; Full dashboard</li>
+          <li>AI-drafted responses</li>
+          <li>Dedicated phone number</li>
+          <li>Zapier &amp; Make integration</li>
+          <li>Full dashboard access</li>
         </ul>
-        <a href="#signup" class="btn btn-secondary" style="width:100%;text-align:center">Start Free</a>
+        <a href="#signup" class="plan-btn">Start free</a>
       </div>
-      <div class="pricing-card featured">
-        <div class="plan-badge">Most Popular</div>
-        <div class="plan-name">Growth</div>
+      <div class="pricing-plan featured">
+        <span class="plan-eyebrow">Most popular</span>
+        <h3 class="plan-name">Growth</h3>
         <div class="plan-price">$99<span>/mo</span></div>
+        <p class="plan-desc">For businesses serious about their rating.</p>
         <ul class="plan-features">
-          <li>500 SMS/month</li>
-          <li>&#10003; Dedicated phone number</li>
-          <li>&#10003; AI review responses</li>
-          <li>&#10003; API &amp; Zapier access</li>
-          <li>&#10003; Priority support</li>
+          <li>500 SMS / month</li>
+          <li>AI-drafted responses</li>
+          <li>Dedicated phone number</li>
+          <li>Analytics dashboard</li>
+          <li>Priority support</li>
         </ul>
-        <a href="#signup" class="btn btn-primary" style="width:100%;text-align:center">Get Started</a>
+        <a href="#signup" class="plan-btn featured-btn">Get started</a>
       </div>
-      <div class="pricing-card">
-        <div class="plan-name">Pro</div>
+      <div class="pricing-plan">
+        <span class="plan-eyebrow">Unlimited</span>
+        <h3 class="plan-name">Pro</h3>
         <div class="plan-price">$199<span>/mo</span></div>
+        <p class="plan-desc">For high-volume or multi-location brands.</p>
         <ul class="plan-features">
           <li>Unlimited SMS</li>
-          <li>&#10003; Dedicated phone number</li>
-          <li>&#10003; AI review responses</li>
-          <li>&#10003; API &amp; Zapier access</li>
-          <li>&#10003; Dedicated account manager</li>
+          <li>AI-drafted responses</li>
+          <li>Dedicated phone number</li>
+          <li>Full API access</li>
+          <li>Webhook support</li>
+          <li>Priority support</li>
         </ul>
-        <a href="#signup" class="btn btn-secondary" style="width:100%;text-align:center">Get Started</a>
+        <a href="#signup" class="plan-btn">Get started</a>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="section section-alt">
-    <h2 class="section-title">Frequently Asked Questions</h2>
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="faq-inner">
+    <div class="faq-header fade-up">
+      <h2 class="faq-headline">Questions worth answering.</h2>
+    </div>
     <div class="faq-list">
-      <details class="faq-item">
-        <summary>How does the POS integration work?</summary>
-        <p>We connect to your POS system (Square, Shopify, Toast, etc.) through Zapier or Make. When a sale or appointment completes, customer info is automatically sent to Review Autopilot via webhook. We then text them your Google review link. No manual data entry needed.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Do I need coding skills?</summary>
-        <p>Not at all. Our Zapier integration is drag-and-drop. If you can use email, you can set this up. We also provide step-by-step instructions in your dashboard.</p>
-      </details>
-      <details class="faq-item">
-        <summary>What if I don't use a POS system?</summary>
-        <p>No problem. You can add customers manually from the dashboard, or use our simple API to connect any tool or spreadsheet.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Will customers find the texts spammy?</summary>
-        <p>No. Each message is personalized with their name and your business name. We send one text per customer, not repeated messages. Our 28% response rate proves customers appreciate the personal touch.</p>
-      </details>
-      <details class="faq-item">
-        <summary>How does the AI response generator work?</summary>
-        <p>When you log a Google review in your dashboard, our AI reads the review text, understands the sentiment, and drafts a personalized response matching your business's tone. You can copy-paste it directly to Google.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Can I cancel anytime?</summary>
-        <p>Yes. No contracts, no cancellation fees. You can downgrade or cancel from your dashboard at any time.</p>
-      </details>
-    </div>
-  </section>
-
-  <section class="cta-section">
-    <h2>Ready to Get More 5-Star Reviews?</h2>
-    <p>Join 500+ businesses already growing their reputation on autopilot.</p>
-    <a href="#signup" class="btn btn-primary btn-lg">Start Your Free Trial &rarr;</a>
-  </section>
-
-  <section class="section" id="signup" style="background:#fff">
-    <h2 class="section-title">Create Your Account</h2>
-    <p class="section-sub">Set up in under 2 minutes. Your phone number is provisioned automatically.</p>
-    <div class="auth-card" style="max-width:500px;margin:0 auto">
-      <form id="register-form">
-        <div class="form-group">
-          <label>Business Name</label>
-          <input type="text" id="reg-business" placeholder="e.g. Mario's Pizza" required />
-        </div>
-        <div class="form-group">
-          <label>Google Review Link</label>
-          <input type="url" id="reg-review-link" placeholder="https://g.page/r/YOUR_ID/review" required />
-          <small>Find this in Google Business Profile &rarr; "Ask for reviews" &rarr; copy the link</small>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Email</label>
-            <input type="email" id="reg-email" placeholder="you@business.com" required />
-          </div>
-          <div class="form-group">
-            <label>Password</label>
-            <input type="password" id="reg-password" placeholder="8+ characters" required />
-          </div>
-        </div>
-        <div class="form-group">
-          <label>Preferred Area Code <span style="font-weight:400;color:var(--text-muted)">(optional)</span></label>
-          <input type="text" id="reg-area-code" placeholder="e.g. 212" maxlength="3" />
-          <small>We'll assign a local phone number in this area code if available</small>
-        </div>
-        <button type="submit" class="btn btn-primary btn-lg" style="width:100%" id="register-btn">
-          Create My Account &rarr;
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Do I need to know how to code?
+          <span class="faq-icon">+</span>
         </button>
-        <p style="text-align:center;margin-top:16px;font-size:13px;color:var(--text-muted)">
-          Already have an account? <a href="/login">Log in</a>
-        </p>
-      </form>
+        <div class="faq-answer">Not at all. If you can use Zapier or Make, you can connect Review Autopilot to your existing system. Setup takes less than two minutes for most businesses.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How does it connect to my POS or booking system?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">We support Zapier, Make (formerly Integromat), and a direct REST API. When a sale or appointment completes, a trigger sends the customer's details to Review Autopilot, which fires off the SMS automatically.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Will customers think the texts are spam?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">No — because the message is personalized, sent from a real local phone number, and timed right after their visit. Response rates average 28%, which is significantly higher than email.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Can I add customers manually?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">Yes. You can add customers one by one from the dashboard and send review requests manually whenever you need to.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How does the AI response generator work?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">When a new review comes in, our AI reads the review text, your business name, and any context you've provided, then writes a genuine-sounding response. You review it, copy it, and paste it to Google. Takes about ten seconds.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Can I cancel anytime?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">Yes, with no penalties and no questions asked. Cancel from your dashboard at any time. Your subscription ends at the close of your billing period.</div>
+      </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <footer class="footer">
-    <p>&copy; 2026 Review Autopilot. All rights reserved.</p>
-  </footer>
+<!-- Signup -->
+<section class="signup" id="signup">
+  <div class="signup-inner">
+    <div class="signup-header fade-up">
+      <h2 class="signup-headline">Start in under two minutes.</h2>
+      <p class="signup-sub">No credit card required. 10 SMS on us.</p>
+    </div>
+    <form class="signup-form fade-up delay-1" id="register-form">
+      <div class="form-group">
+        <label class="form-label" for="reg-business">Business name</label>
+        <input class="form-input" type="text" id="reg-business" placeholder="Bella Salon" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="reg-review-link">Your Google Review link</label>
+        <input class="form-input" type="url" id="reg-review-link" placeholder="https://g.page/r/your-business/review" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="reg-email">Email address</label>
+        <input class="form-input" type="email" id="reg-email" placeholder="you@yourbusiness.com" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="reg-password">Password</label>
+        <input class="form-input" type="password" id="reg-password" placeholder="At least 8 characters" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="reg-area-code">Preferred area code <span class="form-optional">(optional)</span></label>
+        <input class="form-input" type="text" id="reg-area-code" placeholder="e.g. 415" maxlength="3" />
+      </div>
+      <button type="submit" class="btn btn-white form-submit" id="register-btn">Create my account</button>
+      <p class="signup-note">
+        Already have an account? <a href="/login">Log in</a>
+      </p>
+    </form>
+  </div>
+</section>
 
-  <div id="toast" class="toast hidden"></div>
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <a href="/" class="footer-brand">Review Autopilot</a>
+    <ul class="footer-links">
+      <li><a href="#how-it-works">How it works</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="/login">Log in</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Review Autopilot. All rights reserved.</p>
+  </div>
+</footer>
 
-  <script>
-    function toast(msg, type = 'success') {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.className = 'toast ' + type;
-      setTimeout(function() { el.className = 'toast hidden'; }, 4000);
-    }
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
 
-    document.getElementById('register-form').addEventListener('submit', async function(e) {
-      e.preventDefault();
-      const btn = document.getElementById('register-btn');
-      btn.disabled = true;
-      btn.textContent = 'Setting up your account...';
+  // Mobile nav
+  function openMobileNav() {
+    document.getElementById('mobileNav').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMobileNav() {
+    document.getElementById('mobileNav').classList.remove('open');
+    document.body.style.overflow = '';
+  }
 
-      const data = {
-        business_name: document.getElementById('reg-business').value.trim(),
-        google_review_link: document.getElementById('reg-review-link').value.trim(),
-        email: document.getElementById('reg-email').value.trim(),
-        password: document.getElementById('reg-password').value,
-        area_code: document.getElementById('reg-area-code').value.trim(),
-      };
-
-      try {
-        const res = await fetch('/api/auth/register', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data),
-        });
-        const result = await res.json();
-        if (!res.ok) throw new Error(result.detail || 'Registration failed');
-
-        localStorage.setItem('ra_token', result.token);
-        localStorage.setItem('ra_business', result.business_name);
-        btn.textContent = 'Account created! Redirecting...';
-        toast('Account created! Taking you to your dashboard.');
-        setTimeout(function() { window.location.href = '/dashboard'; }, 1200);
-      } catch (err) {
-        toast(err.message, 'error');
-        btn.disabled = false;
-        btn.textContent = 'Create My Account \u2192';
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
       }
     });
-  </script>
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // FAQ accordion
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // Toast
+  function showToast(msg, type) {
+    const container = document.getElementById('toastContainer');
+    const el = document.createElement('div');
+    el.className = 'toast' + (type === 'error' ? ' error' : '');
+    el.textContent = msg;
+    container.appendChild(el);
+    setTimeout(() => el.remove(), 4000);
+  }
+
+  // Signup form
+  document.getElementById('register-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('register-btn');
+    btn.textContent = 'Setting up your account…';
+    btn.disabled = true;
+
+    const data = {
+      business_name: document.getElementById('reg-business').value.trim(),
+      google_review_link: document.getElementById('reg-review-link').value.trim(),
+      email: document.getElementById('reg-email').value.trim(),
+      password: document.getElementById('reg-password').value,
+      area_code: document.getElementById('reg-area-code').value.trim() || null,
+    };
+
+    try {
+      const res = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      const result = await res.json();
+      if (!res.ok) throw new Error(result.detail || 'Registration failed');
+
+      localStorage.setItem('ra_token', result.token);
+      localStorage.setItem('ra_business', result.business_name);
+      btn.textContent = 'Account created! Redirecting…';
+      showToast('Account created! Taking you to your dashboard.');
+      setTimeout(() => window.location.href = '/dashboard', 1200);
+    } catch (err) {
+      showToast(err.message, 'error');
+      btn.disabled = false;
+      btn.textContent = 'Create my account';
+    }
+  });
+</script>
 </body>
 </html>
